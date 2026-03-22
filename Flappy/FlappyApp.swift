@@ -6,12 +6,17 @@
 //
 
 import SwiftUI
+import Intents
 
 @main
 struct FlappyApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onAppear {
+                    INPreferences.requestSiriAuthorization { _ in
+                    }
+                }
         }
     }
 }
